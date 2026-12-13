@@ -1,3 +1,4 @@
+from math import isfinite
 from operator import add, mul, sub, truediv
 
 
@@ -7,6 +8,18 @@ OPERASI = {
     "3": ("Kali", "*", mul),
     "4": ("Bagi", "/", truediv),
 }
+
+
+def baca_angka(prompt):
+    while True:
+        try:
+            angka = float(input(prompt))
+        except ValueError:
+            print("Masukan harus berupa angka. Contoh: 2.5")
+            continue
+        if isfinite(angka):
+            return angka
+        print("Masukan harus berupa angka berhingga.")
 
 
 def main():
@@ -25,16 +38,15 @@ def main():
             print("Pilihan tidak dikenal.")
             continue
         _, simbol, hitung = OPERASI[pilihan]
-        try:
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
-        except ValueError:
-            print("Masukan harus berupa angka.")
-            continue
+        a = baca_angka("Angka pertama: ")
+        b = baca_angka("Angka kedua: ")
         try:
             hasil = hitung(a, b)
         except ZeroDivisionError:
             print("Pembagi tidak boleh nol.")
+            continue
+        if not isfinite(hasil):
+            print("Hasil di luar jangkauan.")
             continue
         print(f"{a:g} {simbol} {b:g} = {hasil:g}")
 
