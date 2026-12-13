@@ -30,3 +30,14 @@ class UjiMenu(unittest.TestCase):
         self.assertIn("6 * 4 = 24", hasil)
         self.assertIn("Pembagi tidak boleh nol.", hasil)
         self.assertIn("9 / 2 = 4.5", hasil)
+
+    def test_hanya_operand_salah_yang_diminta_ulang(self):
+        hasil = sesi("1\n5\n\nteks\nnan\ninf\n2.5\n0\n")
+        self.assertEqual(hasil.count("Angka pertama: "), 1)
+        self.assertEqual(hasil.count("Angka kedua: "), 5)
+        self.assertIn("5 + 2.5 = 7.5", hasil)
+
+    def test_hasil_di_luar_jangkauan(self):
+        hasil = sesi("3\n1e308\n1e308\n0\n")
+        self.assertIn("Hasil di luar jangkauan.", hasil)
+        self.assertNotIn("= inf", hasil)
