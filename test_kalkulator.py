@@ -41,3 +41,9 @@ class UjiMenu(unittest.TestCase):
         hasil = sesi("3\n1e308\n1e308\n0\n")
         self.assertIn("Hasil di luar jangkauan.", hasil)
         self.assertNotIn("= inf", hasil)
+
+    def test_riwayat_hanya_mencatat_hasil_sukses_secara_berurutan(self):
+        hasil = sesi("5\n1\n2\n3\n4\n9\n0\n3\n4\n6\n5\n0\n")
+        self.assertIn("Belum ada perhitungan.", hasil)
+        daftar = hasil.split("Riwayat perhitungan:\n")[1].split("1. Tambah")[0]
+        self.assertEqual(daftar.splitlines(), ["2 + 3 = 5", "4 * 6 = 24"])

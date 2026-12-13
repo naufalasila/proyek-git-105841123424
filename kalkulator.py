@@ -24,15 +24,22 @@ def baca_angka(prompt):
 
 def main():
     print("Kalkulator interaktif")
+    riwayat = []
     while True:
         for nomor, (nama, _, _) in OPERASI.items():
             print(f"{nomor}. {nama}")
-        print("h. Bantuan | 0. Keluar")
+        print("5. Riwayat | h. Bantuan | 0. Keluar")
         pilihan = input("Pilihan: ").strip().lower()
         if pilihan == "0":
             return
         if pilihan == "h":
             print("Ketik pilihan yang ditampilkan, lalu tekan Enter.")
+            continue
+        if pilihan == "5":
+            if riwayat:
+                print("Riwayat perhitungan:", *riwayat, sep="\n")
+            else:
+                print("Belum ada perhitungan.")
             continue
         if pilihan not in OPERASI:
             print("Pilihan tidak dikenal.")
@@ -48,7 +55,9 @@ def main():
         if not isfinite(hasil):
             print("Hasil di luar jangkauan.")
             continue
-        print(f"{a:g} {simbol} {b:g} = {hasil:g}")
+        baris = f"{a:g} {simbol} {b:g} = {hasil:g}"
+        print(baris)
+        riwayat.append(baris)
 
 
 if __name__ == "__main__":
