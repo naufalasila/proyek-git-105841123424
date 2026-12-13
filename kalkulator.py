@@ -1,6 +1,17 @@
+from operator import add, sub
+
+
+OPERASI = {
+    "1": ("Tambah", "+", add),
+    "2": ("Kurang", "-", sub),
+}
+
+
 def main():
     print("Kalkulator interaktif")
     while True:
+        for nomor, (nama, _, _) in OPERASI.items():
+            print(f"{nomor}. {nama}")
         print("h. Bantuan | 0. Keluar")
         pilihan = input("Pilihan: ").strip().lower()
         if pilihan == "0":
@@ -8,7 +19,18 @@ def main():
         if pilihan == "h":
             print("Ketik pilihan yang ditampilkan, lalu tekan Enter.")
             continue
-        print("Pilihan tidak dikenal.")
+        if pilihan not in OPERASI:
+            print("Pilihan tidak dikenal.")
+            continue
+        _, simbol, hitung = OPERASI[pilihan]
+        try:
+            a = float(input("Angka pertama: "))
+            b = float(input("Angka kedua: "))
+        except ValueError:
+            print("Masukan harus berupa angka.")
+            continue
+        hasil = hitung(a, b)
+        print(f"{a:g} {simbol} {b:g} = {hasil:g}")
 
 
 if __name__ == "__main__":
