@@ -1,9 +1,11 @@
-from operator import add, sub
+from operator import add, mul, sub, truediv
 
 
 OPERASI = {
     "1": ("Tambah", "+", add),
     "2": ("Kurang", "-", sub),
+    "3": ("Kali", "*", mul),
+    "4": ("Bagi", "/", truediv),
 }
 
 
@@ -29,7 +31,11 @@ def main():
         except ValueError:
             print("Masukan harus berupa angka.")
             continue
-        hasil = hitung(a, b)
+        try:
+            hasil = hitung(a, b)
+        except ZeroDivisionError:
+            print("Pembagi tidak boleh nol.")
+            continue
         print(f"{a:g} {simbol} {b:g} = {hasil:g}")
 
 
