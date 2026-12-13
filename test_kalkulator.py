@@ -16,3 +16,6 @@ class UjiMenu(unittest.TestCase):
         hasil = sesi("x\n H \n0\n")
         self.assertIn("Pilihan tidak dikenal.", hasil)
         self.assertIn("lalu tekan Enter.", hasil)
+
+    def test_stdin_kosong_mengakhiri_sesi(self):
+        self.assertIn("Sesi berakhir.", sesi(""))
