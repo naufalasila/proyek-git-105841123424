@@ -19,3 +19,9 @@ class UjiMenu(unittest.TestCase):
 
     def test_stdin_kosong_mengakhiri_sesi(self):
         self.assertIn("Sesi berakhir.", sesi(""))
+
+    def test_kali_bagi_dan_pemulihan_setelah_pembagi_nol(self):
+        hasil = sesi("3\n6\n4\n4\n1\n0\n4\n9\n2\n0\n")
+        self.assertIn("6 * 4 = 24", hasil)
+        self.assertIn("Pembagi tidak boleh nol.", hasil)
+        self.assertIn("9 / 2 = 4.5", hasil)
