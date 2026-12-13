@@ -1,7 +1,9 @@
-from operator import mul, truediv
+from operator import add, mul, sub, truediv
 
 
 OPERASI = {
+    "1": ("Tambah", "+", add),
+    "2": ("Kurang", "-", sub),
     "3": ("Kali", "*", mul),
     "4": ("Bagi", "/", truediv),
 }
